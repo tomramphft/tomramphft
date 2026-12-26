@@ -8,7 +8,7 @@ const save=()=>{try{localStorage.setItem('cadavre',JSON.stringify(L))}catch{}};s
 const invite=()=>{const c=location.hash.slice(1).toUpperCase();return /^[A-Z]{4}$/.test(c)?c:''};
 let E=null,key='',draft='',m=[0,1,2].map(()=>Math.random()*3|0),qui=true,busy=false,off=false,mt,seq=0;
 const say=t=>{msgEl.textContent=t;clearTimeout(mt);mt=setTimeout(()=>msgEl.textContent='',6000)};
-const slots=()=>X[E.x].s.map(([k,o])=>({...T[k],...o})),host=()=>E.hote===E.moi,me=()=>E.joueurs.find(j=>j.id===E.moi)||{};
+const host=()=>E.hote===E.moi,me=()=>E.joueurs.find(j=>j.id===E.moi)||{};
 const link=()=>location.origin+'/#'+E.code;
 
 async function call(a,d={}){
@@ -29,31 +29,26 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&L.code&&E
 const beast=(c='')=>`<button class="monster ${c}" data-a="mix" aria-label="Mélanger la créature">${m.map((k,i)=>seg(M[i][k])).join('')}</button>`;
 const people=()=>E.joueurs.map(j=>`<li><span>${esc(j.nom)}${j.id===E.moi?' (toi)':''}</span><b class="${j.ok?'ok':''}">${j.parti?'Parti':j.ok?'Prêt':E.etat==='salon'?'Pas encore prêt':'Écrit…'}</b>${E.etat==='salon'&&host()&&j.id!==E.moi?`<button data-a="vire:${j.id}" aria-label="Retirer ${esc(j.nom)}">✕</button>`:''}</li>`).join('');
 const pretTxt=()=>me().ok?(E.joueurs.length<2?'Prêt ! Il manque un joueur':'Prêt ! On attend les autres'):'Je suis prêt';
-const rules=()=>`${X[E.x].n}, ${E.reps} phrase${E.reps>1?'s':''} par joueur`;
+const rules=()=>`${E.x==='hasard'?'Scénario au hasard':'Scénario : '+X[E.x].n}, ${E.reps} phrase${E.reps>1?'s':''} par joueur`;
 function qr(){const q=qrcode(0,'M');q.addData(link());q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR code pour rejoindre la partie"><path d="${d}" fill="#000"/></svg>`}
-function bits(p){
- const S=slots(),W=E.mots.slice(p*S.length,(p+1)*S.length);
- return W.map(([w,by],i)=>{const c=S[i];let a=c.pre||'',z=c.post||'';const prev=i&&(S[i-1].post||'');
-  if(/que $/.test(a)&&/^[aeiouyàâéèêî]/i.test(w))a=a.replace(/e $/,'’');
-  if(!a&&(!i||/\.$/.test(prev)))w=w[0].toUpperCase()+w.slice(1);
-  if(i===S.length-1&&!/[.!?…]$/.test(w+z))z+='.';
-  return [a,w,z,by]});
-}
+const bits=p=>{const S=casesDe(p.x);return p.mots.map(([w,by],i)=>[...colle(S[i],w,i?S[i-1].post||'':null,i===S.length-1),by])};
+/* La trame : toute la phrase avec ses liaisons, la case à remplir en rouge, les mots des autres cachés */
+const trame=()=>casesDe(E.sc).map((c,i)=>`${esc(c.pre||'')}<i class="${i===E.case?'ici':i<E.case?'plie':''}">${esc(c.c)}</i>${esc(c.post||'')}`).join(' ');
 const V={
 salon:()=>`<div class="play"><h2>Invite tes amis</h2><div class="qr">${qr()}</div><p class="code" aria-label="Code de la partie">${E.code}</p><p>Ils scannent, ou ouvrent le lien que tu envoies. Dès que tout le monde est prêt, ça démarre.</p>
  <button data-a="partage">Envoyer le lien</button><ul class="list" id="joueurs">${people()}</ul><button class="go" id="pret" data-a="pret">${pretTxt()}</button>
- ${host()?`<details id="reg"><summary id="regl">${rules()}</summary><div><div class="opts">${Object.entries(X).map(([k,x])=>`<button data-a="x:${k}" aria-pressed="${E.x===k}">${x.n}<small>${x.d||x.s.map(s=>T[s[0]].l.replace(/^Une? /,'')).join(', ')}</small></button>`).join('')}</div><div class="row"><b>Phrases par joueur</b><div class="step"><button data-a="o:-1" aria-label="Moins">−</button><output>${E.reps}</output><button data-a="o:1" aria-label="Plus">+</button></div></div></div></details>`:`<p id="regl">${rules()}</p>`}
+ ${host()?`<details id="reg"><summary id="regl">${rules()}</summary><div><div class="opts">${[['hasard',{n:'Au hasard',t:'Un scénario différent à chaque manche'}],...Object.entries(X)].map(([k,x])=>`<button data-a="x:${k}" aria-pressed="${E.x===k}">${x.n}<small>${x.t}</small></button>`).join('')}</div><div class="row"><b>Phrases par joueur</b><div class="step"><button data-a="o:-1" aria-label="Moins">−</button><output>${E.reps}</output><button data-a="o:1" aria-label="Plus">+</button></div></div></div></details>`:`<p id="regl">${rules()}</p>`}
  <button class="link" data-a="quitte">Quitter la partie</button></div>`,
 jeu(){
- const S=slots(),s=E.tour%S.length,c=S[s];
+ const S=casesDe(E.sc),s=E.case,c=S[s];
  if(!E.joue)return `<div class="play"><h2>Partie en cours</h2>${beast('wait')}<p>Tu entres dans la prochaine manche. Reste là.</p><ul class="list" id="joueurs">${people()}</ul><button class="link" data-a="quitte">Quitter</button></div>`;
- return `<div class="play"><p>Tour ${E.tour+1} sur ${E.tours}</p>${E.mot!=null?`<h2>C’est plié !</h2>${beast('wait')}<p>La suite arrive dès que tout le monde est prêt.</p>`
- :`<h2>À toi, ${esc(me().nom)}</h2><form id="fw" class="sheet">${'<div class="f"></div>'.repeat(s)}<div class="now"><label for="mot">${esc(c.l)}</label><p>${esc(c.h)}</p><input id="mot" maxlength="90" autocomplete="off" autocapitalize="off" enterkeyhint="done" value="${esc(draft)}"><button class="go">Prêt, suivant</button><button type="button" class="link" data-a="idee">Pas d’idée ? Pioche un mot</button></div>${'<div class="todo"></div>'.repeat(S.length-s-1)}</form>`}
+ return `<div class="play"><p>Tour ${E.tour+1} sur ${E.tours}</p><div class="sc"><h3>${X[E.sc].n}</h3><p class="trame">${trame()}</p></div>${E.mot!=null?`<h2>C’est plié !</h2>${beast('wait')}<p>La suite arrive dès que tout le monde est prêt.</p>`
+ :`<h2>À toi, ${esc(me().nom)}</h2><form id="fw" class="sheet">${'<div class="f"></div>'.repeat(s)}<div class="now"><label for="mot">${esc(c.l)}</label><p>${esc(c.h)}</p>${c.pre?`<p class="amorce">${esc(c.pre)}…</p>`:''}<input id="mot" maxlength="90" autocomplete="off" autocapitalize="off" enterkeyhint="done" value="${esc(draft)}"><button class="go">Prêt, suivant</button><button type="button" class="link" data-a="idee">Pas d’idée ? Pioche un mot</button></div>${'<div class="todo"></div>'.repeat(S.length-s-1)}</form>`}
  <ul class="list" id="joueurs">${people()}</ul><div class="row">${E.mot!=null?'<button class="link" data-a="reprend">Modifier mon mot</button>':'<span></span>'}<button class="link" data-a="quitte">Quitter</button></div>${E.mot!=null&&host()?'<button class="link" data-a="passe">Quelqu’un ne répond plus ? Piocher à sa place</button>':''}</div>`},
 fin(){
- const n=slots().length,done=E.r>=E.total;let h='';
- for(let p=0;p*n<E.r;p++)h+=`<p class="ph">${bits(p).map((b,i)=>`<span class="${p*n+i===E.r-1&&!done?'new':''}">${esc(b[0])}<b>${esc(b[1])}</b>${esc(b[2])}${qui&&done?` <small>${esc(b[3])}</small>`:''}</span>`).join(' ')}</p>`;
- return `<div class="end"><h2>${done?'Voilà vos chefs-d’œuvre':'On déplie !'}</h2>${h||'<div class="sheet">'+'<div class="f"></div>'.repeat(n)+'</div>'}${done?`<button class="go" data-a="encore">Rejouer</button><div class="acts"><button data-a="copie">Copier les phrases</button><button data-a="qui">${qui?'Cacher':'Voir'} qui a écrit quoi</button></div><button class="link" data-a="quitte">Quitter la partie</button>`:`<button class="go" data-a="deplie:1">Déplier ${E.r?'la suite':'la première case'}</button><button class="link" data-a="deplie:999">Tout déplier d’un coup</button>`}</div>`}
+ const done=E.r>=E.total;let h='';
+ E.phrases.forEach((p,k)=>{const B=bits(p);if(!k||E.phrases[k-1].x!==p.x)h+=`<h3>${X[p.x].n}</h3>`;h+=`<p class="ph">${B.map((b,i)=>`<span class="${k===E.phrases.length-1&&i===B.length-1&&!done?'new':''}">${esc(b[0])}<b>${esc(b[1])}</b>${esc(b[2])}${qui&&done?` <small>${esc(b[3])}</small>`:''}</span>`).join(' ')}</p>`});
+ return `<div class="end"><h2>${done?'Voilà vos chefs-d’œuvre':'On déplie !'}</h2>${h||'<div class="sheet">'+'<div class="f"></div>'.repeat(5)+'</div>'}${done?`<button class="go" data-a="encore">Rejouer</button><div class="acts"><button data-a="copie">Copier les phrases</button><button data-a="qui">${qui?'Cacher':'Voir'} qui a écrit quoi</button></div><button class="link" data-a="quitte">Quitter la partie</button>`:`<button class="go" data-a="deplie:1">Déplier ${E.r?'la suite':'la première case'}</button><button class="link" data-a="deplie:999">Tout déplier d’un coup</button>`}</div>`}
 };
 function home(){
  const c=invite();
@@ -78,11 +73,11 @@ const D={
  async partage(v,b){const d={title:'Cadavre exquis',text:'Viens jouer au cadavre exquis !',url:link()};if(navigator.share)try{return await navigator.share(d)}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(link());b.textContent='Lien copié'}catch{say(link())}},
  pret(){call('pret',{v:!me().ok})},vire(id){call('vire',{id})},x(x){call('regle',{x})},o(n){call('regle',{reps:Math.max(1,Math.min(5,E.reps+ +n))})},
- idee(){const i=slots()[E.tour%slots().length].i.filter(w=>w!==$('#mot').value);draft=$('#mot').value=pick(i)},
+ idee(){const i=casesDe(E.sc)[E.case].i.filter(w=>w!==$('#mot').value);draft=$('#mot').value=pick(i)},
  async reprend(){const w=E.mot;await call('reprend');if($('#mot')){draft=w;$('#mot').value=w}},
  passe(){call('passe',{tour:E.tour})},deplie(n){call('deplie',{r:Math.min(E.total,E.r+ +n)})},encore(){call('encore')},
  qui(){qui=!qui;key='';live()},
- async copie(v,b){const n=slots().length,t=Array.from({length:E.total/n},(_,p)=>bits(p).map(x=>x[0]+x[1]+x[2]).join(' ')).join('\n\n');try{await navigator.clipboard.writeText(t);b.textContent='Copié'}catch{say('Copie impossible ici.')}},
+ async copie(v,b){const t=E.phrases.map(p=>bits(p).map(x=>x[0]+x[1]+x[2]).join(' ')).join('\n\n');try{await navigator.clipboard.writeText(t);b.textContent='Copié'}catch{say('Copie impossible ici.')}},
  async quitte(v,b){if(!sure(b))return;await call('quitte');L.code='';save();E=null;key='';history.replaceState(null,'','/');home()}
 };
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const [a,v]=b.dataset.a.split(':');D[a](v,b)}});

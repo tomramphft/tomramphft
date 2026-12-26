@@ -5,5 +5,5 @@ Jeu du cadavre exquis, chacun sur son téléphone. Aucun compte, aucune base de 
 Lancer en local : `npm start`, puis ouvrir http://localhost:3000
 
 - `server.js` : les parties et les règles (aucune dépendance)
-- `public/donnees.js` : les cases, les schémas et les idées de mots
+- `public/donnees.js` : les scénarios, les cases et les idées de mots
 - `public/jeu.js` : les écrans

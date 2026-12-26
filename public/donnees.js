@@ -1,22 +1,50 @@
-/* Cases, schémas et morceaux de créature */
-const T={
- sujet:{l:'Un sujet',h:'Au singulier, avec son article',i:['un pigeon syndicaliste','ma voisine du dessus','le président du club de pétanque','une raclette','mon ex','un contrôleur SNCF','la grand-mère du voisin','un poulpe']},
- adj:{l:'Un adjectif',h:'Valable pour il comme pour elle : timide, énorme…',i:['timide','illégitime','moustachu·e','fragile','diabolique','fluorescent·e','sous-coté·e','allergique au lundi']},
- verbe:{l:'Un verbe d’action',h:'Au présent, avec il ou elle : dévore, repeint…',i:['dévore','repeint','insulte','kidnappe','chatouille','épouse en secret','revend sur Vinted','aspire']},
- objet:{l:'Un complément',h:'Une chose ou quelqu’un, avec son article',i:['une baguette tiède','le facteur','un sapin de Noël','trois hérissons','la tour Eiffel','un vieux Nokia','ton banquier','des chaussettes seules']},
- lieu:{l:'Un lieu',h:'Avec dans, sur, chez, à…',i:['dans un Flunch','sur la Lune','chez le dentiste','au fond du jardin','dans le métro à 8 h','à la braderie de Lille','sous la table','dans un sauna']},
- quand:{l:'Un moment',h:'Hier soir, un lundi, pendant la messe…',i:['à 4 h du matin','le jour du bac','pendant l’apéro','en 1789','un dimanche de pluie','juste avant Noël']},
- maniere:{l:'Une manière',h:'Lentement, en pleurant, à cloche-pied…',i:['en pleurant','à cloche-pied','avec un accent belge','sans pantalon','très poliment','au ralenti']},
- raison:{l:'Une raison',h:'La suite de « parce que… »',pre:'parce que ',i:['il n’y avait plus de frites','c’est la loi','personne ne regardait','la lune était pleine','le Wi-Fi était en panne']},
- dit:{l:'Une réplique',h:'Ce que quelqu’un dit, sans guillemets',pre:'en criant « ',post:' »',i:['c’est pas ce que tu crois','t’as pas une clope ?','rends-moi mon slip','je suis une licorne','on se connaît ?']},
- fin:{l:'Une conclusion',h:'Une phrase entière : ils ouvrent un kebab',i:['ils ouvrent un kebab','tout le monde pleure','la police arrive','ils adoptent un lama','il pleut des merguez']}
+/* Scénarios : chaque case a des mots de liaison (pre/post) qui rendent la phrase logique */
+const QUI=['un pigeon syndicaliste','ma voisine du dessus','le président du club de pétanque','mon ex','un contrôleur SNCF','la grand-mère du voisin','un poulpe','le Père Noël','un prof de techno','une licorne en burn-out','le livreur de pizza','un hamster musclé','la boulangère','un fantôme timide','mon banquier','un goéland affamé'];
+const QUOI=['une baguette tiède','trois hérissons','un vieux Nokia','des chaussettes seules','un sapin de Noël','une raclette entière','la télécommande','un canard en plastique','une perruque','le dernier rouleau de papier toilette','un cactus','une trottinette sans roues','un camembert oublié','un slip de rechange'];
+const OU=['dans un Flunch','sur la Lune','chez le dentiste','au fond du jardin','dans le métro','à la braderie de Lille','sous la table','dans un sauna','au rayon surgelés','dans les toilettes d’un TGV','chez Mamie','au sommet d’un terril','dans une baraque à frites','à la piscine municipale'];
+const INF=['danser la macarena','manger des moules-frites','dormir debout','lécher un poteau','adopter un lama','raser un mouton','crier dans un coussin','repeindre le chat','apprendre le belge','voler un nain de jardin','faire du poney','commander douze kebabs'];
+const FAIT=['volé','embrassé','repeint','kidnappé','avalé','épousé','revendu sur Vinted','insulté','chatouillé','perdu au poker','caché','léché'];
+const PRES=['dévore','repeint','insulte','kidnappe','chatouille','épouse','revend sur Vinted','aspire','congèle','promène en laisse'];
+const DIT=['c’est pas ce que tu crois','t’as pas une frite ?','rends-moi mon slip','je suis une licorne','on se connaît ?','j’ai oublié mon pantalon','appelle ma mère','je démissionne'];
+const POURQUOI=['il n’y avait plus de frites','c’est la loi','personne ne regardait','la lune était pleine','le Wi-Fi était en panne','c’était lundi','le chat l’avait demandé'];
+const QUAND=['hier soir','un lundi à 4 h du matin','le jour du bac','en plein apéro','en 1789','pendant la messe de minuit','juste avant Noël'];
+/* c : nom court dans la trame, l : la consigne, h : l'aide, i : les idées à piocher */
+const CASES={
+ qui:{c:'qui ?',l:'Une personne ou un animal',h:'Avec « un », « une », « mon »… Une seule personne.',i:QUI},
+ quoi:{c:'quoi ?',l:'Une chose',h:'Avec « un », « une », « des »…',i:QUOI},
+ ou:{c:'où ?',l:'Un lieu',h:'Commence par « dans », « sur », « chez », « à »…',i:OU},
+ inf:{c:'faire quoi ?',l:'Une action',h:'Verbe à l’infinitif : danser, manger des frites…',i:INF},
+ fait:{c:'a fait quoi ?',l:'Une action déjà faite',h:'Un seul verbe au passé : volé, mangé, embrassé…',i:FAIT},
+ pres:{c:'fait quoi ?',l:'Une action, maintenant',h:'Un verbe au présent : dévore, repeint, insulte…',i:PRES},
+ dit:{c:'dit quoi ?',l:'Une réplique',h:'Ce que la personne dit, mot pour mot.',i:DIT},
+ pq:{c:'pourquoi ?',l:'Une raison',h:'Une petite phrase complète : il n’y avait plus de frites',i:POURQUOI},
+ quand:{c:'quand ?',l:'Un moment du passé',h:'Hier soir, en 1789, pendant l’apéro…',i:QUAND}
 };
 const X={
- classique:{n:'Classique',s:[['sujet'],['adj'],['verbe'],['objet'],['lieu']]},
- histoire:{n:'Petite histoire',s:[['quand',{post:','}],['sujet'],['verbe'],['objet'],['lieu'],['raison']]},
- rencontre:{n:'La rencontre',d:'qui, avec qui, où, il dit, on répond, conclusion',s:[['sujet',{l:'Quelqu’un'}],['sujet',{l:'Quelqu’un d’autre',pre:'rencontre '}],['lieu',{post:'.'}],['dit',{l:'La première réplique',pre:'Ça commence par « '}],['dit',{l:'La réponse',pre:'et ça répond « ',post:' ».'}],['fin',{pre:'Et à la fin, '}]]}
+ duo:{n:'Le duo',t:'Au passé, avec deux héros',s:[['quand',{post:','}],['qui'],['qui',{pre:'et ',c:'avec qui ?',l:'Son complice'}],['fait',{pre:'ont '}],['quoi'],['ou'],['pq',{pre:'parce que '}]]},
+ demain:{n:'La prédiction',t:'Au futur',s:[['qui',{pre:'Demain, '}],['inf',{pre:'va '}],['ou',{post:'.'}],['qui',{pre:'Mais ',c:'qui débarque ?',l:'La personne qui débarque'}],['dit',{pre:'va arriver et crier : « ',post:' ».'}],['inf',{pre:'Du coup, tout le monde va ',c:'la fin ?',l:'Ce que tout le monde finit par faire'}]]},
+ direct:{n:'En direct',t:'Au présent',s:[['ou',{pre:'En direct ',post:' :',c:'d’où ?',h:'Commence par « de », « du », « des » : du Flunch, de chez Mamie…',i:['du Flunch','de la Lune','de chez Mamie','du sauna','de la braderie de Lille','des toilettes du TGV','du rayon surgelés']}],['qui'],['pres'],['quoi'],['qui',{pre:'sous les yeux de ',c:'devant qui ?',l:'Le témoin',h:'Avec « ma », « la », « l’ », « mon »…',i:['ma voisine','la boulangère','mon banquier','la grand-mère du voisin','l’arbitre','ma belle-mère']}],['dit',{pre:'qui répond : « ',post:' ».'}]]},
+ rencontre:{n:'La rencontre',t:'Un dialogue entre deux inconnus',s:[['qui'],['qui',{pre:'rencontre ',c:'qui d’autre ?',l:'La personne rencontrée'}],['ou',{post:'.'}],['dit',{pre:'Première phrase : « ',post:' ».',l:'La phrase pour briser la glace'}],['dit',{pre:'Réponse : « ',post:' ».',c:'répond quoi ?',l:'La réponse'}],['inf',{pre:'Finalement, les deux décident de ',c:'la fin ?',l:'Ce qu’ils décident de faire'}]]},
+ flash:{n:'Le fait divers',t:'Au passé, façon journal',s:[['qui',{pre:'Flash info : ',l:'Le suspect'}],['fait',{pre:'a ',l:'Le délit'}],['quoi'],['ou',{post:'.'}],['dit',{pre:'Un témoin raconte : « ',post:' ».',l:'Les mots du témoin'}],['quoi',{pre:'La police recherche encore ',c:'cherche quoi ?',l:'L’objet recherché'}]]},
+ amour:{n:'L’histoire d’amour',t:'Au présent, coup de foudre',s:[['qui'],['qui',{pre:'a le coup de foudre pour ',c:'pour qui ?',l:'L’élu du cœur'}],['ou',{post:'.'}],['quoi',{pre:'Le cadeau du premier rendez-vous : ',post:'.',c:'quel cadeau ?',l:'Un cadeau'}],['inf',{pre:'Leur passion commune, c’est de ',post:'.',l:'Leur passion commune'}],['dit',{pre:'Et la rupture arrive avec ces mots : « ',post:' ».',l:'La phrase de rupture'}]]},
+ excuse:{n:'L’excuse bidon',t:'Au passé, pour ton chef',s:[['qui',{pre:'Pardon pour le retard : ',l:'Le coupable'}],['fait',{pre:'a '}],['quoi',{l:'Une chose à toi',h:'Avec « mon », « ma », « mes » : mon scooter, mes clés…',i:['mon scooter','mes clés','mon pantalon','ma belle-mère','mon réveil','mes deux chaussures']}],['ou',{post:','}],['inf',{pre:'alors j’ai dû ',c:'obligé de… ?',l:'Ce que tu as été obligé de faire'}],['qui',{pre:'avec ',post:'.',c:'avec qui ?',l:'Avec qui ?'}]]},
+ heros:{n:'Le super-héros',t:'Au présent, le jour et la nuit',s:[['qui',{pre:'Le jour, ',l:'Le héros'}],['inf',{pre:'passe son temps à ',post:'.',l:'Son activité banale'}],['inf',{pre:'La nuit, son superpouvoir, c’est de ',c:'quel pouvoir ?',l:'Son superpouvoir'}],['qui',{pre:'pour sauver ',post:'.',c:'sauver qui ?',l:'La personne à sauver'}],['quoi',{pre:'Son point faible : ',post:'.',c:'point faible ?',l:'Son point faible'}],['dit',{pre:'Son cri de guerre : « ',post:' ».',c:'quel cri ?',l:'Son cri de guerre'}]]},
+ conte:{n:'Le conte de fées',t:'Il était une fois…',s:[['qui',{pre:'Il était une fois ',l:'Le héros du conte'}],['inf',{pre:'qui rêvait de ',c:'rêve de quoi ?',l:'Son plus grand rêve',post:'.'}],['qui',{pre:'Un jour, ',c:'qui arrive ?',l:'Le méchant'}],['fait',{pre:'a ',l:'Son mauvais coup'}],['quoi',{post:'.'}],['inf',{pre:'Morale : il ne faut jamais ',c:'la morale ?',l:'La morale : à ne jamais faire'}]]},
+ loto:{n:'Le gagnant du loto',t:'Avec des « si »',s:[['qui',{pre:'Si ',l:'Le gagnant'}],['quoi',{pre:'gagnait au loto, le premier achat serait ',post:'.',l:'Le premier achat'}],['ou',{pre:'Ensuite, direction les vacances ',l:'Le lieu des vacances'}],['qui',{pre:'avec ',post:',',c:'avec qui ?',l:'La personne qui part aussi'}],['inf',{pre:'juste pour ',l:'Le but du voyage'}]]},
+ an3000:{n:'L’an 3000',t:'Au futur, très loin',s:[['inf',{pre:'En l’an 3000, les humains vont ',l:'La nouvelle habitude des humains'}],['ou',{post:'.'}],['qui',{pre:'Le chef du monde sera ',post:'.',c:'quel chef ?',l:'Le chef du monde'}],['inf',{pre:'Sa première loi : interdiction de ',post:'.',c:'interdit quoi ?',l:'Une chose interdite'}],['quoi',{pre:'Et pour payer, on utilisera ',post:'.',c:'payer avec ?',l:'La nouvelle monnaie'}]]},
+ recette:{n:'La recette',t:'À l’impératif, comme un chef',s:[['quoi',{pre:'La recette du chef : prenez ',l:'L’ingrédient principal'}],['quoi',{pre:'et ajoutez ',post:'.',c:'et quoi ?',l:'Le deuxième ingrédient'}],['ou',{pre:'Laissez reposer ',post:'.'}],['qui',{pre:'Servez le tout à ',c:'à qui ?',l:'L’invité',h:'Avec « un », « une », « mon », « ma »…'}],['dit',{pre:'qui dira : « ',post:' ».',l:'Sa réaction'}]]}
 };
-
+const casesDe=x=>X[x].s.map(([k,o])=>({...CASES[k],...o}));
+/* Colle un mot dans sa case : élisions, majuscule de début, point final */
+function colle(c,w,avant,fin){
+ let a=c.pre||'',z=c.post||'';
+ if(/(^|\s)(que|de) $/.test(a)&&/^[aeiouyàâéèêî]/i.test(w))a=a.replace(/e $/,'’');
+ if(/ à $/.test(a)){if(/^le /i.test(w)){a=a.slice(0,-2)+'au ';w=w.slice(3)}else if(/^les /i.test(w)){a=a.slice(0,-2)+'aux ';w=w.slice(4)}}
+ if(!a&&(avant===null||/\.$/.test(avant)))w=w[0].toUpperCase()+w.slice(1);
+ if(fin&&!/[.!?…]$/.test(w+z))z+='.';
+ if(z==='.'&&/[.!?…]$/.test(w))z='';
+ return[a,w,z];
+}
 /* Créature en trois morceaux : tête, corps, jambes */
 const seg=(b,h=110)=>`<svg viewBox="0 0 200 ${h}" aria-hidden="true">${b}</svg>`,P='#2c1038',R='#e8391f',Y='#ffcb1f',B='#2f7fd6',G='#2f9a5b',K='#ff9db0';
 const M=[[
@@ -33,4 +61,4 @@ const M=[[
  `<g fill="none" stroke="${K}" stroke-width="15" stroke-linecap="round"><path d="M80 12Q60 60 26 56T18 84"/><path d="M92 14Q92 70 62 80T64 100"/><path d="M108 14q0 56 30 66t-2 20"/><path d="M120 12q20 48 54 44t8 28"/></g><path d="M68 0h64q0 32-32 32T68 0z" fill="${K}"/><g fill="#fff"><circle cx="50" cy="55" r="3"/><circle cx="84" cy="62" r="3"/><circle cx="116" cy="62" r="3"/><circle cx="150" cy="55" r="3"/></g>`
 ]];
 
-if(typeof module!=='undefined')module.exports={T,X};
+if(typeof module!=='undefined')module.exports={X,casesDe};
