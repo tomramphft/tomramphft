@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Le chat de Lauryne</title>
+<meta name="description" content="Un petit chat qui fait des compliments quand on appuie dessus.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ff9a8b">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#46182b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#ff9a8b 0 74%,#c93a5b 74%);color:var(--ink);font:500 18px/1.35 Grandstander,'Comic Sans MS',system-ui,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+main{height:100%;max-width:560px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 20px 0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#zone{display:grid;align-items:end;justify-items:center;padding-bottom:26px}
+#b{position:relative;background:#fff;border-radius:28px;padding:20px 24px;width:100%;font-weight:700;font-size:clamp(24px,7vw,34px);line-height:1.2;text-align:center;text-wrap:balance;margin:0}
+#b::after{content:'';position:absolute;left:50%;bottom:-20px;border:12px solid transparent;border-top-color:#fff;border-bottom:0;margin-left:-12px;border-top-width:21px}
+#b.pop{animation:pop .4s cubic-bezier(.3,1.7,.5,1)}@keyframes pop{from{transform:scale(.6);opacity:0}}
+#chat{border:0;background:none;padding:0;cursor:pointer;justify-self:center;width:min(100%,calc(56vh*.92),440px);display:block;color:inherit}
+#chat:focus-visible{outline:4px dashed #fff;outline-offset:-6px;border-radius:40px}
+svg{display:block;width:100%;overflow:visible}
+#tout{transform-origin:200px 430px}.sq #tout{animation:sq .45s}@keyframes sq{25%{transform:scale(1.09,.86)}60%{transform:scale(.95,1.07)}}
+.sa #tout{animation:sa .6s}@keyframes sa{20%{transform:scale(1.08,.88)}55%{transform:translateY(-24px) scale(.95,1.06)}85%{transform:scale(1.06,.92)}}
+#tete{transform-origin:200px 230px}.pe #tete{animation:pe .9s}@keyframes pe{30%,70%{transform:rotate(-13deg)}}
+.pe2 #tete{animation:pe2 .9s}@keyframes pe2{30%,70%{transform:rotate(13deg)}}
+#queue{transform-origin:290px 390px;animation:q 2.4s ease-in-out infinite alternate}@keyframes q{to{transform:rotate(14deg)}}
+#oeils{transform-origin:200px 165px;animation:cl 4.5s infinite}@keyframes cl{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+.f,.c,#mo{display:none}.joie .f,.love .c,.parle #mo{display:inline}.joie #oeils,.love #oeils,.parle #mf{display:none}
+.h{position:fixed;width:34px;pointer-events:none;animation:h 1.5s ease-out forwards}@keyframes h{to{transform:translate(var(--x),-46vh) rotate(var(--r)) scale(var(--s));opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.h{display:none}}
+</style></head><body>
+<main>
+<div id="zone"><p id="b" role="status">Coucou Lauryne&nbsp;! Appuie sur moi.</p></div>
+<button id="chat" aria-label="Appuyer sur le chat pour un compliment">
+<svg viewBox="0 0 400 440" aria-hidden="true"><ellipse cx="200" cy="428" rx="172" ry="24" fill="#a32647"/>
+<g id="tout">
+<g id="queue"><path d="M285 395C390 400 385 300 345 285" fill="none" stroke="#f59b2e" stroke-width="36" stroke-linecap="round"/><path d="M352 291Q346 286 345 285" stroke="#fff3df" stroke-width="36" stroke-linecap="round"/></g>
+<path d="M200 205C285 205 312 330 306 390Q302 428 262 428H138Q98 428 94 390C88 330 115 205 200 205Z" fill="#f59b2e"/>
+<path d="M262 236C306 280 312 350 306 390Q302 428 262 428H236C290 400 288 300 262 236Z" fill="#d97b17"/>
+<path d="M200 262C244 262 252 330 246 372Q242 400 200 400T154 372C148 330 156 262 200 262Z" fill="#fff3df"/>
+<path d="M99 330l30 7M96 360l28 3M301 330l-30 7M304 360l-28 3" stroke="#b9600c" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="160" cy="412" rx="36" ry="21" fill="#fff3df"/><ellipse cx="240" cy="412" rx="36" ry="21" fill="#fff3df"/>
+<path d="M150 414v12M168 414v12M232 414v12M250 414v12" stroke="#46182b" stroke-width="4" stroke-linecap="round"/>
+<g id="tete">
+<path d="M92 128L84 28Q84 16 96 22L168 66ZM308 128L316 28Q316 16 304 22L232 66Z" fill="#f59b2e"/><path d="M106 96L101 48L142 73ZM294 96L299 48L258 73Z" fill="#ff8f9f"/>
+<ellipse cx="200" cy="150" rx="126" ry="98" fill="#f59b2e"/><path d="M268 68C340 110 345 210 262 224C312 180 306 110 268 68Z" fill="#d97b17"/>
+<path d="M200 54v34M174 58l5 26M226 58l-5 26M78 140l26 4M76 164l26 0M322 140l-26 4M324 164l-26 0" stroke="#b9600c" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="200" cy="198" rx="58" ry="40" fill="#fff3df"/>
+<ellipse cx="118" cy="190" rx="20" ry="12" fill="#ff8f9f"/><ellipse cx="282" cy="190" rx="20" ry="12" fill="#ff8f9f"/>
+<g id="oeils"><circle cx="150" cy="152" r="23" fill="#46182b"/><circle cx="250" cy="152" r="23" fill="#46182b"/><circle cx="158" cy="144" r="8.500" fill="#fff"/><circle cx="258" cy="144" r="8.500" fill="#fff"/><circle cx="143" cy="161" r="4" fill="#fff"/><circle cx="243" cy="161" r="4" fill="#fff"/></g>
+<path class="f" d="M127 158q23-28 46 0M227 158q23-28 46 0" fill="none" stroke="#46182b" stroke-width="9" stroke-linecap="round"/>
+<g class="c" fill="#e3264f"><path d="M150 178C108 150 128 120 150 138C172 120 192 150 150 178Z"/><path d="M250 178C208 150 228 120 250 138C272 120 292 150 250 178Z"/></g>
+<path d="M188 178h24l-12 13z" fill="#e3506d" stroke="#e3506d" stroke-width="5" stroke-linejoin="round"/>
+<path id="mf" d="M200 194q-2 16-20 14M200 194q2 16 20 14" fill="none" stroke="#46182b" stroke-width="6" stroke-linecap="round"/>
+<g id="mo"><path d="M178 200Q200 190 222 200Q222 236 200 236T178 200Z" fill="#46182b"/><path d="M186 224q14-12 28 0q-6 12-14 12t-14-12z" fill="#ff8f9f"/></g>
+<path d="M96 196L40 188M98 210L46 220M304 196L360 188M302 210L354 220" stroke="#46182b" stroke-width="4" stroke-linecap="round"/>
+</g>
+<path d="M122 238Q200 282 278 238" fill="none" stroke="#1c8c86" stroke-width="16" stroke-linecap="round"/>
+<path d="M200 300C166 278 180 254 200 268C220 254 234 278 200 300Z" fill="#e3264f"/>
+</g></svg></button>
+</main>
+<script>
+{
+const C=`Lauryne, tu es encore plus douce que mon coussin préféré.
+Ton sourire réchauffe mieux qu’un radiateur. Et je m’y connais en radiateurs.
+Tu es la plus belle, et j’ai neuf vies d’expérience.
+Lauryne, je partagerais mes croquettes avec toi. Juste avec toi.
+Quand tu ris, mes moustaches frétillent.
+Tu rends les lundis supportables. C’est de la magie.
+Tu as un cœur grand comme un carton de livraison. Et j’adore les cartons.
+Ton amoureux a une chance folle.
+Lauryne, tu es miaou-gnifique.
+Je dors 18 heures par jour, et je rêve encore de ton sourire.
+Tu es brillante. Même la petite lumière rouge que je chasse est jalouse.
+On se sent bien quand tu es là. C’est tout.
+Tu fais de ton mieux, et ton mieux est formidable.
+Tes câlins valent dix siestes au soleil.
+Lauryne, tu es chat-rmante.
+Tu es forte, même les jours où tu ne le sens pas.
+Tes yeux brillent plus que les miens dans le noir.
+Le monde est plus joli avec toi dedans.
+Je t’ai choisie. Et un chat ne choisit pas n’importe qui.
+Tu as le droit d’être fière de toi. Moi, je le suis.
+Tu es drôle, et je ne ris jamais. Je suis un chat.
+Ta voix est ma chanson préférée, juste devant le bruit du sachet de croquettes.
+Lauryne, tu es purr-faite.
+Même décoiffée au réveil, tu es superbe.
+Tu écoutes vraiment les gens. C’est rare et précieux.
+Si tu étais un rayon de soleil, je m’allongerais dessus toute la journée.
+Tu as une énergie qui donne envie de se lever. Même à moi.
+Tu mérites toutes les bonnes choses qui t’arrivent.
+Ta gentillesse n’a pas besoin de faire du bruit pour se voir.
+Je ne pousserai jamais ton verre de la table. C’est dire si je t’aime.
+Lauryne, tu as un style fou.
+Tu rends les petites choses jolies, juste en étant là.
+Tu es ma personne préférée de tout l’univers connu.
+Tes idées sont excellentes. Surtout celle d’appuyer sur moi.
+Tu es plus courageuse que tu ne le crois.
+On devrait donner ton nom à une étoile. Une grosse.
+Avec toi, même un dimanche de pluie est une fête.
+Tu es du genre qu’on est heureux d’avoir rencontrée.
+Lauryne, tu es à croquer. Mais je me retiens.
+Tu prends soin des autres. Pense à toi aussi, tu le vaux bien.
+Tu illumines la pièce. J’ai dû plisser les yeux.
+Ronron officiel : tu es la meilleure.
+Ton rire devrait être remboursé par la Sécu.
+Tu es belle dehors, et encore plus dedans.
+J’ai fait mes griffes sur le canapé, mais jamais je ne toucherais à ton cœur.
+Tu es une championne. Médaille d’or, catégorie Lauryne.
+Il y a des gens bien, et puis il y a toi.
+Appuie encore, j’ai du stock. Tu inspires beaucoup.
+Tu as le don de rendre les gens heureux.
+Lauryne, je t’aime plus que le thon. Oui, plus que le thon.`.split('\n');
+const $=i=>document.getElementById(i),chat=$('chat'),b=$('b'),R=(a,z)=>a+Math.random()*(z-a);
+let pile=[],vu='',n=0,ac,t1;
+try{pile=JSON.parse(localStorage.getItem('chat'))||[]}catch{}
+pile=pile.filter(i=>C[i]);
+function suivant(){
+ if(!pile.length){pile=C.map((_,i)=>i);for(let i=pile.length-1;i;i--){const j=Math.random()*(i+1)|0;[pile[i],pile[j]]=[pile[j],pile[i]]}if(C[pile.at(-1)]===vu)pile.reverse()}
+ vu=C[pile.pop()];try{localStorage.setItem('chat',JSON.stringify(pile))}catch{}return vu;
+}
+/* Miaou de synthèse : une voix qui monte puis redescend, avec un filtre qui s'ouvre comme une bouche */
+function miaou(){
+ try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();
+ const t=ac.currentTime+.01,d=R(.38,.62),p=R(480,700),g=ac.createGain(),f=ac.createBiquadFilter();
+ f.type='bandpass';f.Q.value=2.2;f.frequency.setValueAtTime(700,t);f.frequency.linearRampToValueAtTime(2100,t+d*.35);f.frequency.linearRampToValueAtTime(650,t+d);
+ g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.45,t+d*.18);g.gain.setValueAtTime(.4,t+d*.55);g.gain.exponentialRampToValueAtTime(.001,t+d);
+ const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=7;lg.gain.value=9;l.connect(lg);l.start(t);l.stop(t+d);
+ for(const [y,k] of [['sawtooth',1],['triangle',2]]){const o=ac.createOscillator();o.type=y;o.frequency.setValueAtTime(p*.8*k,t);o.frequency.linearRampToValueAtTime(p*1.25*k,t+d*.3);o.frequency.linearRampToValueAtTime(p*.7*k,t+d);lg.connect(o.frequency);o.connect(f);o.start(t);o.stop(t+d)}
+ f.connect(g).connect(ac.destination)}catch{}
+}
+const M=['sq','sa','pe','pe2'];
+chat.addEventListener('click',()=>{
+ n++;b.textContent=suivant();miaou();try{navigator.vibrate?.(18)}catch{}
+ b.classList.remove('pop');chat.className='';void chat.offsetWidth;b.classList.add('pop');
+ chat.className=`${M[n%4]} parle ${n%5===0?'love':n%2?'joie':''}`;
+ clearTimeout(t1);t1=setTimeout(()=>chat.classList.remove('parle'),520);
+ const r=chat.getBoundingClientRect(),k=n%5===0?12:5;
+ for(let i=0;i<k;i++){const h=document.createElement('div');h.className='h';h.innerHTML=`<svg viewBox="0 0 40 40"><path d="M20 36C-8 18 6-2 20 10C34-2 48 18 20 36Z" fill="${['#e3264f','#fff','#ffd9a0'][i%3]}"/></svg>`;h.style.cssText=`left:${r.left+r.width*R(.15,.8)}px;top:${r.top+r.height*R(.1,.4)}px;--x:${R(-70,70)}px;--r:${R(-50,50)}deg;--s:${R(.6,1.7)}`;document.body.append(h);setTimeout(()=>h.remove(),1500)}
+});
+}
+</script></body></html>
